@@ -1,0 +1,162 @@
+<main class="page-shell">
+  <section class="hero">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <span class="brand-mark">CS</span>
+        <div>
+          <p class="eyebrow">Color Smart</p>
+          <p class="brand-subtitle">{{ t.brandSubtitle }}</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <nav class="nav">
+          <a href="#work">{{ t.nav.work }}</a>
+          <a href="#completed">{{ t.nav.completed }}</a>
+          <a href="#contact">{{ t.nav.contact }}</a>
+        </nav>
+
+        <div class="language-switcher" aria-label="Language switcher">
+          @for (language of languages; track language.code) {
+            <button
+              class="language-button"
+              type="button"
+              [class.is-active]="currentLanguage === language.code"
+              (click)="setLanguage(language.code)"
+            >
+              {{ language.label }}
+            </button>
+          }
+        </div>
+      </div>
+    </header>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="section-kicker">{{ t.hero.kicker }}</p>
+        <h1>{{ t.hero.title }}</h1>
+        <p class="hero-text">{{ t.hero.text }}</p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" [href]="t.contact.cards[0].href">{{ t.hero.primaryCta }}</a>
+          <a class="button button-secondary" href="#completed">{{ t.hero.secondaryCta }}</a>
+        </div>
+
+        <ul class="hero-highlights">
+          @for (highlight of t.hero.highlights; track highlight) {
+            <li>{{ highlight }}</li>
+          }
+        </ul>
+      </div>
+
+      <div class="hero-preview">
+        <div class="preview-main">
+          <div class="shape-stage shape-stage-preview">
+            <div class="preview-visual shape-visual shape-visual-preview" [style.background]="activeSlide.gradient"></div>
+          </div>
+          <div class="preview-copy">
+            <p class="work-tag">{{ activeSlide.location }}</p>
+            <h2>{{ activeSlide.title }}</h2>
+            <p>{{ activeSlide.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="section-heading">
+      <p class="section-kicker">{{ t.work.kicker }}</p>
+      <h2>{{ t.work.title }}</h2>
+      <p>{{ t.work.text }}</p>
+    </div>
+
+    <div class="work-grid">
+      @for (project of t.work.projects; track project.title) {
+        <article class="work-card">
+          <div class="shape-stage shape-stage-work">
+            <div class="work-visual shape-visual shape-visual-work" [style.background]="project.gradient"></div>
+          </div>
+          <div class="work-content">
+            <p class="work-tag">{{ project.category }}</p>
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.description }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="section completed-section" id="completed">
+    <div class="completed-inner">
+      <div class="section-heading">
+        <p class="section-kicker">{{ t.completed.kicker }}</p>
+        <h2>{{ t.completed.title }}</h2>
+        <p>{{ t.completed.text }}</p>
+      </div>
+
+      <div class="carousel-shell">
+        <button
+          class="carousel-nav"
+          type="button"
+          (click)="previousSlide()"
+          [attr.aria-label]="t.completed.previous"
+        >
+          <span aria-hidden="true">&#8249;</span>
+        </button>
+
+        <article class="carousel-card">
+          <div class="shape-stage shape-stage-carousel">
+            <div class="carousel-image shape-visual shape-visual-carousel" [style.background]="activeSlide.gradient"></div>
+          </div>
+          <div class="carousel-content">
+            <p class="work-tag">{{ activeSlide.location }}</p>
+            <h3>{{ activeSlide.title }}</h3>
+            <p>{{ activeSlide.description }}</p>
+          </div>
+        </article>
+
+        <button
+          class="carousel-nav"
+          type="button"
+          (click)="nextSlide()"
+          [attr.aria-label]="t.completed.next"
+        >
+          <span aria-hidden="true">&#8250;</span>
+        </button>
+      </div>
+
+      <div class="carousel-dots">
+        @for (slide of t.completed.slides; track slide.title; let index = $index) {
+          <button
+            class="dot"
+            type="button"
+            [class.is-active]="currentSlideIndex === index"
+            (click)="goToSlide(index)"
+            [attr.aria-label]="slide.title"
+          ></button>
+        }
+      </div>
+      <p class="carousel-status">{{ currentSlideIndex + 1 }} / {{ t.completed.slides.length }}</p>
+    </div>
+  </section>
+
+  <section class="section contact-section" id="contact">
+    <div class="contact-card">
+      <div class="contact-copy">
+        <p class="section-kicker">{{ t.contact.kicker }}</p>
+        <h2>{{ t.contact.title }}</h2>
+        <p>{{ t.contact.text }}</p>
+      </div>
+
+      <div class="contact-grid">
+        @for (item of t.contact.cards; track item.label) {
+          <a class="contact-item" [href]="item.href">
+            <span class="contact-label">{{ item.label }}</span>
+            <strong>{{ item.value }}</strong>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+</main>
